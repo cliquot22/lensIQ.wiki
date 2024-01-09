@@ -3,12 +3,38 @@
 
 # Functions
 There are several conversion and calculation functions available in the module.  
-## 
+[[Initialization functions|Initialization functions]]  
+[[Engineering units to motor step|Engineering functions]]  
+[[Motor step to engineering units|Motor step functions]]  
+[[Complex calculation functions|Complex functions]]  
+[[Update functions|Update functions]]  
+[[Back focal length correction|BFL functions]]  
+[[Utility functions|Utility functions]]  
 
 # Class variables
 These variables are available.  
 - COC (optional: 0.020): circle of confusion for calculating depth of field (in mm)
 - sensorWd (optional: read from default data): image sensor width (in mm)
+- lensConfiguration:  
+    The `lensConfiguration` variable is where the results of calculations and motor step positions are stored.  It is a list with format:  
+    ``` 
+        {
+            'tsLatest': (timestamp value), 
+            (config): 
+            {
+                'value': (number), 
+                'min': (number), 
+                'max': (number), 
+                'ts': (timestamp)
+            }
+        }
+    ```  
+    - 'tsLatest' is the integer id for the latest update after a calculation set.  Each configuration (see below) of the lens has a local 'ts' that can be compared to see if the configuration is potentially out of date.  The 'ts' value for the engineering units ('FOV', 'AOV', etc) should be equal or greater than the zoom, focus, or iris ('irisStep' etc) motor 'ts' value depending on which of these three motor step positions affect the engineering value.  
+    - 'config' includes ['AOV', 'FOV', 'DOF', 'FL', 'OD', 'FNum', 'NA', 'zoomStep', 'focusStep', 'irisStep'].  Each configuration value has 'value', 'min', 'max', and 'ts'.  'min' and 'max' may not always make sense (zoomStep for instance).  
+    - Object distance configuration 'OD' can be string value 'NA (near)' or 'NA (far)' as well as float value of the set object distance. 
+    - Depth of field configurations 'DOFMin' and 'DOFMax' are the minimum and maximum object distances that are in the depth of field. 
+    - Configurations 'zoomStep', 'focusStep', and 'irisStep' are the current motor step positions.  These are used for the engineering unit calculations.  
+
 
 # Class constants
 Constant are available for error/result codes from the functions.  These are top-level class variables.  
