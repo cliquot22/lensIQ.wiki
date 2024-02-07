@@ -15,6 +15,7 @@ There are several conversion and calculation functions available in the module.
 These variables are available.  
 - COC (optional: 0.020): circle of confusion for calculating depth of field (in mm)
 - sensorWd (optional: read from default data): image sensor width (in mm)
+- sensorRatio (optional: 0.8) width to height ratio of image sensor
 - engValues:  
     The `engValues` variable is where the results of calculations and motor step positions are stored.  It is a list with format:  
     ``` 
