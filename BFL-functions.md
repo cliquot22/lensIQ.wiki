@@ -16,7 +16,7 @@ This function reads stored values from the global 'BFLCorrectionCoefs' to calcul
 [focus step difference]
 
 # Add a correction point
-`addBFLCorrection(self, focusStep:int, FL:float, OD:float=1000000) -> list`
+`addBFLCorrection(self, FL:float, focusStep:int, OD:float=1000000) -> list`
 
 Store data points for BFL correction. 
 With the lens set to an object distance and focal length, the calculated focal step is compared
@@ -24,8 +24,8 @@ to the set best focus position.  The difference is added to the BFL correction f
 Add a focus shift amount to the list and fit for focal length [ [FL, focus shift], [...] ]. 
 
 **input**
-- focusStep: focus step position for best focus
 - FL: current focal length
+- focusStep: focus step position for best focus
 - OD: (optional: infinity): current object distance in meters
 
 **return**  
