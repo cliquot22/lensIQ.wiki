@@ -32,6 +32,23 @@ Add a focus shift amount to the list and fit for focal length [ [FL, focus shift
 [ [FL, step, OD],[...] ]  
 Current set point BFL correction list 
 
+# Add a correction point by focus delta
+`addBFLCorrectionDeltas(self, FL:float, focusDelta:int, OD:float=1000000) -> list`
+
+Store data points for BFL correction. 
+With the lens set to an object distance and focal length, save the difference between predicted 
+and measured best focus position.  The difference is added to the BFL correction factor list.  
+Add a focus shift amount to the list and fit for focal length [ [FL, focus shift], [...] ]. 
+
+**input**
+- FL: current focal length
+- focusDelta: focus step difference for best focus
+- OD: (optional: infinity): current object distance in meters
+
+**return**  
+[ [FL, step, OD],[...] ]  
+Current set point BFL correction list 
+
 # Remove a correction point
 `removeBFLCorrectionByIndex(self, idx:int) -> list`
 
