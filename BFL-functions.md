@@ -33,7 +33,7 @@ Add a focus shift amount to the list and fit for focal length [ [FL, focus shift
 Current set point BFL correction list 
 
 # Add a correction point by focus delta
-`addBFLCorrectionDeltas(self, FL:float, focusDelta:int, OD:float=1000000) -> list`
+`addBFLCorrectionDelta(self, FL:float, focusDelta:int, OD:float=1000000) -> list`
 
 Store data points for BFL correction. 
 With the lens set to an object distance and focal length, save the difference between predicted 
