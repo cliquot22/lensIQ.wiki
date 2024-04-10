@@ -14,11 +14,33 @@ note
 ]  
 'note' string value can be: ['OK' | 'no cal data' | 'out of range-min' | 'out of range-max']
 
+# zoom motor step to focus motor step
+`zoomStep2FocusStep(self, zoomStep:int, OD:float, BFL:int=0) -> Tuple[int, str]`
+
+Calculate focus motor step from object distance and zoom step.  
+The focus motor step number will be limited to the available range.
+Maximum object distance input can be 1000000m (infinity).  Minimum object distance
+can be 0 but focus motor step may not support this minimum.  Also, the focus/zoom
+calculation can cause fitting errors outside the acceptable range.
+
+**input**
+- zoomStep: current zoom motor step position
+- OD: object distance
+- BFL (optional: 0): back focus step adjustment
+
+**return**  
+[  
+focusStep,   
+note  
+]  
+'note' string value can be: ['OK' | 'no cal data' | 'out of range-min' | 'out of range-max' | 'no OD set']
+
 # Object distance to focus motor step
 Using zoom motor step.   
 `OD2FocusStep(self, OD:float, zoomStep:int, BFL:int=0) -> Tuple[int, str]`
 
-Calculate object distance from focus motor step. 
+(alternate syntax for zoomStep2FocusStep function). 
+Calculate focus motor step from object distance and zoom step. 
 The focus motor step number will be limited to the available range.
 Maximum object distance input can be 1000000m (infinity).  Minimum object distance
 can be 0 but focus motor step may not support this minimum.  Also, the focus/zoom
