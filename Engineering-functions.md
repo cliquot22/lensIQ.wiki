@@ -14,7 +14,7 @@ note
 ]  
 'note' string value can be: ['OK' | 'no cal data' | 'out of range-min' | 'out of range-max']
 
-# zoom motor step to focus motor step
+# Zoom motor step to focus motor step
 `zoomStep2FocusStep(self, zoomStep:int, OD:float, BFL:int=0) -> Tuple[int, str]`
 
 Calculate focus motor step from object distance and zoom step.  
