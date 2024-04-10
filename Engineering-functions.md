@@ -39,7 +39,7 @@ note
 Using zoom motor step.   
 `OD2FocusStep(self, OD:float, zoomStep:int, BFL:int=0) -> Tuple[int, str]`
 
-(alternate syntax for zoomStep2FocusStep function). 
+(alternate syntax for zoomStep2FocusStep function).  
 Calculate focus motor step from object distance and zoom step. 
 The focus motor step number will be limited to the available range.
 Maximum object distance input can be 1000000m (infinity).  Minimum object distance
