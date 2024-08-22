@@ -15,6 +15,24 @@ note
 ]  
 'note' string value can be: ['OK']
 
+# Field of view limits
+`calcAOVLimits(self) -> Tuple[float, float, str]`
+
+Calculate the FOV limits for the lens (minimum and maximum). FOV is related to focal length and object distance.  
+'flMin' and 'flMax' are read from the calibration lens data or default calibration data.  
+
+**input**
+- none
+
+**return**
+[  
+FOVMin,   
+FOVMax,   
+note  
+]  
+'note' string value can be: ['OK']
+
+
 # Numeric aperture to F/#
 `NA2FNum(self, NA:float) -> float`
 
