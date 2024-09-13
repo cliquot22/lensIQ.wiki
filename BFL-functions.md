@@ -20,7 +20,7 @@ This function reads stored values from the global 'BFLCorrectionCoefs' to calcul
 
 Store data points for BFL correction. 
 With the lens set to an object distance and focal length, the calculated focus step is compared to the set best focus position.  The difference is added to the BFL correction factor list.  
-Add a focus shift amount to the list and fit for focal length [[FL, focus shift], [...]]. 
+Add a focus shift amount to the list and fit for focal length [ [FL, focus shift], [...] ]. 
 If the zoom motor step position is known, use addBFLCorrectionByZoomStep() instead to get a more accurate result due to not needing to calculate zoom step from focal length.  
 
 **input**
@@ -37,7 +37,7 @@ Current set point BFL correction list
 
 Store data points for BFL correction. 
 With the lens set to an object distance and focal length, the calculated focus step is compared to the set best focus position.  The difference is added to the BFL correction factor list.  
-Add a focus shift amount to the list and fit for focal length [[FL, focus shift], [...]]. 
+Add a focus shift amount to the list and fit for focal length [ [FL, focus shift], [...] ]. 
         
 NOTE: all points are used for fitting regardless of the object distance.  Make sure the saved points all have the same object distance.  
 **input**  
@@ -46,7 +46,7 @@ NOTE: all points are used for fitting regardless of the object distance.  Make s
 - OD: (optional: infinity): current object distance in meters
 
 **return**  
-[[FL, step, OD],[...]]
+[ [FL, step, OD],[...] ]
 Current set point BFL correction list 
 
 # Add a correction point by focus delta
