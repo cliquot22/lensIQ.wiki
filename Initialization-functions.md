@@ -1,17 +1,30 @@
 # Class initialization
-`__init__(self)`  
+`__init__(self, debugLog:bool=False)`  
 This sets up a few class variables.  
 
 **input**
-- none
+- debugLog (optional boolean: False): Set true to turn on the debug logging stream
 
 **Class variables**
 - COC (optional: 0.020): circle of confusion for calculating depth of field (in mm)
 - sensorWd (optional: read from default data): image sensor width (in mm)
 - lensConfiguration: see home page
 
+# Read and validate calibration data file
+A calibration data file needs to be loaded before any calculations can be done.  The data file must comply with Theia's JSON formatted -IQ and -CAL data files.  
+
+`loadDataFile(self, fileName:str)`
+
+Read the file contents and validate that the manufacturer key is present and is "Theia Technologies".
+
+**input:**
+- fileName: the JSON calibration data file path and name
+
+**return:**
+['OK' | 'no cal data']
+
 # Load calibration data
-Calibration data must be loaded.  The default calibration data can be used or a Theia formatted lens calibration file can be used.  For the calibration file, it must be loaded into a JSON object and then passed to this function.   
+Calibration data must be loaded.  A Theia formatted lens calibration file can be used.  For the calibration file, it must be loaded into a JSON object and then passed to this function.   
 
 `loadData(self, calData) -> str`  
 
