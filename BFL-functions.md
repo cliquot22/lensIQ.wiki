@@ -40,14 +40,14 @@ With the lens set to an object distance and focal length, the calculated focus s
 Add a focus shift amount to the list and fit for focal length [[FL, focus shift], [...]]. 
         
 NOTE: all points are used for fitting regardless of the object distance.  Make sure the saved points all have the same object distance.  
-**input**
-        - zoomStep: zoom motor step position
-        - focusStep: focus step position for best focus
-        - OD: (optional: infinity): current object distance in meters
+**input**  
+- zoomStep: zoom motor step position
+- focusStep: focus step position for best focus
+- OD: (optional: infinity): current object distance in meters
 
-**return**
-        [[FL, step, OD],[...]]
-        Current set point BFL correction list 
+**return**  
+[[FL, step, OD],[...]]
+Current set point BFL correction list 
 
 # Add a correction point by focus delta
 `addBFLCorrectionDelta(self, FL:float, focusDelta:int, OD:float=1000000) -> list`
