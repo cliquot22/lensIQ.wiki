@@ -16,12 +16,12 @@ This function reads stored values from the global 'BFLCorrectionCoefs' to calcul
 [focus step difference]
 
 # Add a correction point
-`addBFLCorrection(self, FL:float, focusStep:int, OD:float=1000000) -> list`
+`addBFLCorrectionByFL(self, FL:float, focusStep:int, OD:float=1000000) -> list`
 
 Store data points for BFL correction. 
-With the lens set to an object distance and focal length, the calculated focal step is compared
-to the set best focus position.  The difference is added to the BFL correction factor list.  
-Add a focus shift amount to the list and fit for focal length [ [FL, focus shift], [...] ]. 
+With the lens set to an object distance and focal length, the calculated focus step is compared to the set best focus position.  The difference is added to the BFL correction factor list.  
+Add a focus shift amount to the list and fit for focal length [[FL, focus shift], [...]]. 
+If the zoom motor step position is known, use addBFLCorrectionByZoomStep() instead to get a more accurate result due to not needing to calculate zoom step from focal length.  
 
 **input**
 - FL: current focal length
@@ -31,6 +31,23 @@ Add a focus shift amount to the list and fit for focal length [ [FL, focus shift
 **return**  
 [ [FL, step, OD],[...] ]  
 Current set point BFL correction list 
+
+# Add a correction point
+`addBFLCorrectionByZoomStep(self, zoomStep:int, focusStep:int, OD:float=1000000) -> list:`
+
+Store data points for BFL correction. 
+With the lens set to an object distance and focal length, the calculated focus step is compared to the set best focus position.  The difference is added to the BFL correction factor list.  
+Add a focus shift amount to the list and fit for focal length [[FL, focus shift], [...]]. 
+        
+NOTE: all points are used for fitting regardless of the object distance.  Make sure the saved points all have the same object distance.  
+**input**
+        - zoomStep: zoom motor step position
+        - focusStep: focus step position for best focus
+        - OD: (optional: infinity): current object distance in meters
+
+**return**
+        [[FL, step, OD],[...]]
+        Current set point BFL correction list 
 
 # Add a correction point by focus delta
 `addBFLCorrectionDelta(self, FL:float, focusDelta:int, OD:float=1000000) -> list`
